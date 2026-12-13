@@ -1,6 +1,11 @@
 (() => {
   'use strict';
 
+  function openTrial() {
+    if (location.hash === '#trial') document.getElementById('trial').open = true;
+  }
+  openTrial();
+  window.addEventListener('hashchange', openTrial);
   const apiOrigin = 'https://activate.noiselog.tingweistudio.com';
   const node = (id) => document.getElementById(id);
   const form = node('beta-trial-form');
@@ -140,8 +145,8 @@
       resultTitle.textContent = data.expired ? '已取回原测试码（已到期）' : data.existing ? '已取回原测试码' : '测试码已签发';
       resultMessage.textContent = data.expired
         ? '原测试码已到期，本次取回不会续期。已有日志仍可查看和导出，继续监听需要有效授权；当前没有付费购买入口。'
-        : data.existing ? '这是原测试码，原到期时间保持不变。复制完整码或下载授权文件，回到 App 验证。'
-          : '请复制完整测试码或下载授权文件，回到 App 验证。测试期已从本次首次签发时间开始计算。';
+        : data.existing ? '这是原测试码，原到期时间保持不变。复制完整码，回到 App 验证。'
+          : '请复制试用码，回 App 兑换。测试期已从本次首次签发时间开始计算。';
       statusText.textContent = data.expired ? '已找到到期的原测试码。' : '已完成，请回到 App 兑换并核对到期时间。';
       result.hidden = false;
     } catch (error) {
@@ -180,23 +185,8 @@
       await navigator.clipboard.writeText(currentLicense.code);
       copyStatus.textContent = '完整测试码已复制，回 App 粘贴并兑换。';
     } catch {
-      copyStatus.textContent = '浏览器未能复制，请展开下方完整测试码并手动选择复制，或下载授权文件。';
+      copyStatus.textContent = '浏览器未能复制，请展开下方完整测试码并手动选择复制。';
     }
-  });
-
-  node('beta-trial-file').addEventListener('click', () => {
-    if (!currentLicense) return;
-    const payload = { schemaVersion: 1, product: 'noiselog.direct.android', licenseCode: currentLicense.code };
-    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = 'NoiseLog-test7.noiselog-license.json';
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    copyStatus.textContent = '已请求下载授权文件，请回 App 的旧授权页面选择文件并验证。';
   });
 
   installation.addEventListener('input', () => {
