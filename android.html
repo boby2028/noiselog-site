@@ -11,32 +11,95 @@
   <link rel="stylesheet" href="android-beta.css">
   <meta property="og:site_name" content="邻证 NoiseLog">
   <meta property="og:title" content="安卓下载与激活｜邻证 NoiseLog">
-  <meta property="og:description" content="下载、购买或兑换邻证安卓官网版，已有激活码可直接使用。">
+  <meta property="og:description" content="下载、购买或兑换邻证安卓官网版，已有激活码可直接兑换。">
   <meta property="og:url" content="https://noiselog.tingweistudio.com/android.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://noiselog.tingweistudio.com/assets/noiselog-icon.png">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="android-direct.css?v=45">
 </head>
 <body class="beta-page">
   <header class="shell nav">
     <a class="brand" href="index.html"><img src="assets/noiselog-icon.png" alt="邻证图标" width="42" height="42"><span>邻证 <b>NoiseLog</b><small>本机噪音记录工具</small></span></a>
-    <a class="text-link" href="index.html#downloads">返回下载专区</a>
+    <a class="text-link" href="index.html#downloads">其他平台 ↗</a>
   </header>
   <main class="shell beta-main">
-    <section class="beta-intro" aria-labelledby="beta-title">
-      <p class="beta-label">安卓官网版 · 1.0.5（36）</p>
-      <h1 id="beta-title">下载邻证</h1>
-      <p>已装旧官网版？先备份，直接覆盖更新，别卸载。</p>
-      <div class="beta-actions"><a class="button coral" href="https://activate.noiselog.tingweistudio.com/downloads/NoiseLog-Android-1.0.5-36.apk" rel="noreferrer">下载安卓 APK</a><a class="text-link" href="https://expo.dev/artifacts/eas/UljP73EQBByzIwNDKQMWUf6m546j3J9kmpix1wiICmw.apk" rel="noreferrer">备用下载</a></div>
+    <div class="direct-hero">
+      <section class="direct-intro" aria-labelledby="beta-title">
+        <p class="edition"><i></i> 安卓官网版 · 1.0.5（45）</p>
+        <h1 id="beta-title">夜里响了几次？<br><span class="highlight">早上翻日志。</span></h1>
+        <p class="direct-lead">提前设好监听时段，声音达到触发条件就自动记录。早上按时间回听，勾选记录就能导出 PDF。</p>
+        <div class="download-row">
+          <a id="apk" class="button coral" href="https://activate.noiselog.tingweistudio.com/downloads/NoiseLog-Android-1.0.5-45.apk" rel="noreferrer">下载安卓 APK <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg></a>
+          <a class="button" href="#activation">开通官网版</a>
+        </div>
+        <div class="direct-links">
+          <a href="https://expo.dev/artifacts/eas/AZ-h0ypmv4QSTI69H7jUZcxYpQyfY549VnaHo48r67k.apk" rel="noreferrer">备用下载</a>
+          <a href="#trial">试用码</a>
+          <a href="support.html#android-update">更新帮助</a>
+        </div>
+        <p class="beta-caption">已装官网版请先备份，再覆盖更新。勿卸载，无需重购。</p>
+      </section>
+      <section id="demo" aria-labelledby="demo-heading" hidden>
+        <div class="demo-head">
+          <h2 id="demo-heading">点一点，试试邻证</h2><span>模拟数据 · 不开麦</span>
+        </div>
+        <div class="demo-tabs" role="group" aria-label="选择模拟功能">
+          <button type="button" data-scene="capture" aria-controls="capture" aria-pressed="true">自动捕捉</button>
+          <button type="button" data-scene="schedule" aria-controls="schedule" aria-pressed="false">定时监听</button>
+          <button type="button" data-scene="report" aria-controls="report" aria-pressed="false">导出分析</button>
+        </div>
+        <div class="demo-scene" id="capture">
+          <div class="demo-line"><div class="reading"><strong id="db">34.2</strong> dB</div><span class="state" id="event-state">等待触发</span></div>
+          <div class="wave-box">
+            <div class="demo-line"><span>模拟波形</span><span id="stamp">02:17:33</span></div>
+            <svg viewBox="0 0 360 75" id="wave" aria-hidden="true"></svg>
+            <div class="demo-line"><span>预录 3 秒</span><span>触发值 45 dB</span></div>
+          </div>
+          <p class="hint" id="capture-hint" role="status">模拟一次关门声，看看日志会记下什么。</p>
+          <button type="button" class="try" id="simulate">模拟关门声 <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="demo-scene" id="schedule" hidden>
+          <div class="demo-line"><strong>跨夜监听</strong><div class="mode-picker"><button type="button" id="sound" aria-pressed="true">音频</button><button type="button" id="video" aria-pressed="false">视频</button></div></div>
+          <div class="demo-times"><label>开始时间<input type="time" id="from" value="22:00"></label><label>结束时间<input type="time" id="until" value="07:00"></label></div>
+          <p class="hint" id="time-hint" role="status"></p>
+          <button type="button" class="try" id="preview-time">模拟定时启停 <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="demo-scene" id="report" hidden>
+          <div class="demo-line"><strong>夜间记录</strong><span class="state">3 次 · 共 51 秒</span></div>
+          <div class="demo-events">
+            <div><time>00:36:11</time><span>12 秒</span><b>57.8 dB</b></div>
+            <div><time>02:17:36</time><span>23 秒</span><b>62.4 dB</b></div>
+            <div><time>04:52:08</time><span>16 秒</span><b>54.9 dB</b></div>
+          </div>
+          <p class="hint">看看这三条记录如何汇总成一份报告。</p>
+          <a href="assets/report/NoiseLog-Sample.pdf" class="try" data-sample>预览报告样例 · PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+    <section class="beta-section direct-sale" id="activation" aria-labelledby="activation-title">
+      <div>
+        <h2 id="activation-title">开通安卓官网版</h2>
+        <p>支付宝付款后自动发码。无需注册，不自动续费。</p>
+        <p class="tiers">月度 ¥18　半年 ¥78　年度 ¥128　买断 ¥158</p>
+      </div>
+      <div class="buy-row">
+        <a id="checkout" class="button coral" href="https://activate.noiselog.tingweistudio.com/checkout/" rel="noreferrer">选套餐，用支付宝付款 ↗</a>
+        <a class="sample-link" data-sample href="assets/report/NoiseLog-Sample.pdf">免费预览报告样例</a>
+      </div>
+      <p class="redeem"><strong>已有激活码？</strong> 在 App 右上角点「购买 / 兑换」或「我的授权」，粘贴完整激活码，点「兑换并保存」。<a href="https://activate.noiselog.tingweistudio.com/checkout/" rel="noreferrer">找回订单</a></p>
+      <p class="beta-caption">首购使用期从兑换开始计算，请在订单注明的截止日期前兑换。激活及后续定期核验需要联网。录音、视频和日志保存在手机上。</p>
     </section>
-    <section class="beta-section" id="activation" aria-labelledby="activation-title">
-      <h2 id="activation-title">开通官网版</h2>
-      <p>支付宝付款后自动发码，无需注册，不自动续费。</p>
-      <div class="beta-actions"><a class="button coral" href="https://activate.noiselog.tingweistudio.com/checkout/" rel="noreferrer">选择套餐并付款</a><a class="text-link" href="index.html#pricing">查看价格</a></div>
-      <p><strong>已有激活码？</strong>打开 App，点右上角「购买 / 兑换」，粘贴激活码，点「兑换并保存」。已激活的设备点「我的授权」续购。</p>
-      <p class="beta-caption">仅适用于安卓官网版。请在订单显示的截止日期前兑换，使用期从兑换开始计算。已有有效授权无需重复购买。</p>
-    </section>
+    <dialog id="pdf-preview" aria-labelledby="pdf-title">
+      <div class="viewer-line"><strong id="pdf-title">报告样例</strong><button type="button" id="zoom" aria-pressed="false">放大</button><button type="button" id="dismiss">关闭</button></div>
+      <div class="sheets" tabindex="0" aria-label="报告样例，共三页">
+        <img data-src="assets/report/page-1.jpg" width="1216" height="1720" alt="第 1 页，3 次事件，共 51 秒，最高 62.4 dB">
+        <img data-src="assets/report/page-2.jpg" width="1216" height="1720" alt="第 2 页，声级、时段分布、主要事件和建议">
+        <img data-src="assets/report/page-3.jpg" width="1216" height="1720" alt="第 3 页，三次事件的记录明细">
+      </div>
+      <div class="viewer-line"><span>模拟数据 · 共 3 页</span><a href="assets/report/NoiseLog-Sample.pdf" download="邻证-分析报告样例.pdf">下载 PDF</a></div>
+    </dialog>
     <details id="trial" class="beta-section">
       <summary>领取或找回 7 天试用码</summary>
       <p>在 App 授权页点「领取或找回试用码」，长按复制安装码，粘贴到下方。仅试用需要安装码。</p>
@@ -63,7 +126,7 @@
     </details>
     <details class="beta-section"><summary>下载遇到问题或需要核对安装包</summary>
       <p>请用系统浏览器打开，主链接下载失败可改用备用下载。提示签名冲突或版本过低时请停止安装，保留原数据并联系支持。</p>
-      <p>文件名 NoiseLog-Android-1.0.5-36.apk</p><p style="overflow-wrap:anywhere">SHA-256 <code>9ed9d47f4e064bfb2f2e40d826b779d4f255b468b8306502c3e8fe84c3745100</code></p>
+      <p>安装后图标名沿用「邻证 官网测试」。</p><p>文件名 NoiseLog-Android-1.0.5-45.apk</p><p style="overflow-wrap:anywhere">SHA-256 <code>8537961612ad93e5123b642dd08636e48da1d46148d6fca47e860fa9b29756b8</code></p>
       <p>如已付款但没有看到激活码，请用付款时的浏览器<a href="https://activate.noiselog.tingweistudio.com/checkout/" rel="noreferrer">找回订单</a>，不用再次支付。</p>
       <a href="mailto:noiselog@tingweistudio.com">联系支持</a>
     </details>
@@ -75,6 +138,7 @@
     <p class="fine">Tingwei Studio · noiselog@tingweistudio.com</p>
     <p class="fine"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026083697号</a></p>
   </footer>
-  <script src="android-beta.js?v=36" defer></script>
+  <script src="android-beta.js?v=45" defer></script>
+  <script src="android-direct.js?v=45" defer></script>
 </body>
 </html>

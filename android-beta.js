@@ -144,7 +144,7 @@
       expiresAt.textContent = formatTime(data.expiresAt);
       resultTitle.textContent = data.expired ? '已取回原测试码（已到期）' : data.existing ? '已取回原测试码' : '测试码已签发';
       resultMessage.textContent = data.expired
-        ? '原测试码已到期，本次取回不会续期。已有日志仍可查看和导出，继续监听需要有效授权；当前没有付费购买入口。'
+        ? '原测试码已到期，本次取回不会续期。已有日志仍可查看和导出，继续监听可在本页「开通安卓官网版」选择套餐。'
         : data.existing ? '这是原测试码，原到期时间保持不变。复制完整码，回到 App 验证。'
           : '请复制试用码，回 App 兑换。测试期已从本次首次签发时间开始计算。';
       statusText.textContent = data.expired ? '已找到到期的原测试码。' : '已完成，请回到 App 兑换并核对到期时间。';
