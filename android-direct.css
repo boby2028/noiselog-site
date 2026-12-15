@@ -1,4 +1,4 @@
-.beta-page {--gold:#f2d160;--paper:#fffefb;--shade:5px 6px 0 #deded2}
+.beta-page,.try-first,#pdf-preview {--gold:#f2d160;--paper:#fffefb;--shade:5px 6px 0 #deded2}
 .beta-page .shell {max-width:1110px}
 .beta-page .nav {border-bottom:1px solid var(--line)}
 .direct-hero {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:24px 0 38px}
@@ -110,4 +110,78 @@ html.viewing {overflow:hidden}
   .demo-times input {font-size:17px}
   .demo-events>div {font-size:14px}
   .direct-sale .tiers {font-size:13px}
+}
+
+/* Local interactive example */
+.direct-links {flex-wrap:wrap;row-gap:6px}
+.demo-head {flex-wrap:wrap;row-gap:2px}
+.demo-head span {font-size:11px}
+#demo .demo-tabs button {position:relative;padding-inline:2px;min-width:0}
+#demo .demo-tabs .new-event::after {content:"";position:absolute;right:3px;top:0;width:9px;height:9px;background:#e55344;border-radius:100%;border:1px solid}
+.clip-screen {position:relative;overflow:hidden;background:#142324;aspect-ratio:16/9;border-radius:15px}
+.clip-screen video,.clip-screen img,#demo #play-clip {display:block;width:100%;height:100%;object-fit:contain}
+.clip-screen #still {position:absolute;inset:0}
+#scene-badge,#play-clip span {position:absolute;left:12px;bottom:12px;display:flex;gap:6px;align-items:center;border-radius:100px;background:rgba(8,20,23,.86);padding:5px 12px;font-size:13px;font-weight:600;color:white}
+#scene-badge::before {content:"";width:8px;height:8px;background:var(--lime);border-radius:100%}
+#scene-badge.over::before {background:#ff7562}
+.clip-actions,.play-actions {display:flex;gap:10px;align-items:center}
+#demo .clip-actions .try {flex:1}
+#demo .clip-actions #record-demo.again {flex:0 0 34%;background:var(--paper);font-size:14px}
+#demo #play-clip {padding:0;border:0;background:none}
+#demo #play-clip:focus-visible {outline:3px solid var(--gold);outline-offset:-4px}
+#play-clip span {color:var(--ink);background:var(--gold);font-size:14px;padding:8px 15px}
+#log>.demo-line {min-height:36px;margin-bottom:8px}
+.log-summary,#log .demo-line {font-variant-numeric:tabular-nums;font-size:14px}
+.log-summary {margin:3px 0 12px;color:var(--muted);font-size:13px}
+#log b {color:#b7392d}
+.play-actions {justify-content:flex-end}
+#demo .play-actions button,#play-fallback {font-weight:600;font-size:14px;padding:9px 4px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:42px}
+#demo #sound-toggle {margin-right:auto}
+#voice-log {border-top:1px solid var(--line);padding:12px 0 0}
+#demo #log .hint {margin:4px 0 0;font-size:13px}
+@media(max-width:420px) {
+  .direct-links {column-gap:14px}
+  .demo-head {gap:4px}
+  .demo-head span {font-size:10px}
+  #demo .clip-actions .try {font-size:14px}
+  #scene-badge {bottom:7px;left:8px;font-size:11px}
+  .demo-tabs {gap:5px}
+}
+
+/* Let visitors operate the full demo before asking them to choose a platform. */
+.try-first {
+  grid-template-columns:minmax(0, .89fr) minmax(0, 1.11fr);
+  grid-template-rows:1fr auto auto 1fr;
+  column-gap:clamp(30px,5vw,68px);
+  row-gap:0;
+  padding-top:clamp(12px,3vh,38px);
+  padding-bottom:55px;
+}
+.try-first .headline {grid-row:2;align-self:end}
+.try-first .lead {max-width:24em;margin:0;text-wrap:pretty}
+.try-first .home-next {grid-column:1;grid-row:3;align-self:start}
+.try-first .hero-actions {gap:14px;flex-wrap:wrap}
+.try-first .fine {font-size:12px}
+.try-first #demo {grid-column:2;grid-row:1/5;min-height:clamp(465px,45vw,545px);align-self:center}
+.try-first #demo p.hint {font-size:14px}
+.try-first .headline h1 {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+.try-first #demo .demo-scene {min-height:clamp(290px,30vw,360px)}
+@media(max-width:970px) {
+  .try-first .hero-actions a {padding-inline:14px}
+  .try-first {column-gap:24px}
+}
+@media(max-width:780px) {
+  .try-first {max-width:570px;display:flex;flex-direction:column;gap:16px;align-items:stretch;padding-top:12px;padding-bottom:26px}
+  .try-first .headline,.try-first .home-next,.try-first #demo {width:100%;align-self:stretch}
+  .try-first #demo {min-height:0}
+  .try-first #demo .demo-scene {min-height:0}
+  .try-first .headline h1 {font-size:clamp(28px,8.25vw,43px);margin:0;text-align:center;line-height:1.35}
+  .try-first .headline br,.try-first .eyebrow,.try-first .lead {display:none}
+  .try-first .hero-actions {gap:10px;margin:4px 0}
+  .try-first .hero-actions a {flex:1;padding:10px 4px}
+  .try-first .home-next p {text-align:center}
+}
+@media(max-width:390px) {
+  .try-first {padding-inline:15px;padding-top:2px;gap:12px}
+  body:not(.beta-page) .nav:has(nav) {gap:4px;padding:15px}
 }
