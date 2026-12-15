@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>华为手机下载与帮助｜邻证 NoiseLog</title>
+  <meta name="description" content="通过华为手机上的应用市场打开邻证，查看安装、更新和已购用户的使用说明。">
+  <link rel="canonical" href="https://noiselog.tingweistudio.com/huawei.html">
+  <link rel="icon" href="assets/noiselog-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .shell{max-width:940px}
+    .nav{border-bottom:1px solid var(--line);gap:10px}
+    .nav>a:last-child{font-size:14px}
+    main.shell{padding-block:clamp(32px,7vw,85px)}
+    h1{font:700 clamp(31px,5vw,52px)/1.28 "Songti SC",serif;margin:14px 0}
+    .intro{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:8%;align-items:center}
+    .intro p{margin:0 0 22px}
+    .options{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:24px 0}
+    .button{font-size:16px}
+    .options a:not(.button),section p a,footer a,main>aside a{text-decoration:underline;text-underline-offset:4px}
+    .note,section p,footer{font-size:14px;color:var(--muted)}
+    figure{margin:0;background:var(--white);border:1.5px solid var(--ink);border-radius:22px;box-shadow:5px 5px #dfded4;padding:12px;text-align:center;font-size:14px}
+    figure img{width:100%;height:auto;border-radius:12px}
+    figcaption{padding:9px 0 4px}
+    section{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+    section h2{font-size:21px;margin:0}
+    section p{margin:9px 0 0;line-height:1.85}
+    main>aside{background:var(--white);border-radius:18px;padding:19px 24px;margin-top:30px}
+    main>aside p{margin:0 0 10px}
+    footer{text-align:center;line-height:2}
+    @media(max-width:720px){figure{display:none}.intro{display:block}.nav .brand{font-size:16px}.options{gap:14px;flex-direction:column}.options .button{width:100%}.shell{padding-inline:18px}main>aside{padding:16px}}
+  </style>
+</head>
+<body>
+  <header class="shell nav"><a class="brand" href="index.html"><img src="assets/noiselog-icon.png" width="40" height="40" alt="">邻证 NoiseLog</a><a href="support.html">使用帮助 ↗</a></header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span></span> 华为应用市场版</p>
+        <h1>在华为手机上<br><span class="highlight">打开邻证。</span></h1>
+        <p>用手机自带浏览器打开本页，点下方按钮。若系统询问是否打开华为应用市场，请确认后查看「邻证NoiseLog」。</p>
+        <div class="options">
+          <a id="open-market" class="button coral" href="hiapplink://com.huawei.appmarket?appId=C119795603&amp;detailType=0&amp;callType=AGDLINK">用华为应用市场打开 ↗</a>
+          <a id="market-web" href="https://appgallery.cloud.huawei.com/appDetail?pkgName=com.probevibe.noiselog.mobile&amp;detailType=0&amp;callType=AGDLINK" target="_blank" rel="noopener noreferrer">尝试华为网页版</a>
+        </div>
+        <p class="note">已在华为购买？请用原华为账号更新和使用。保留现有 App 和本机记录，无需去官网重复付费。</p>
+      </div>
+      <figure><img src="assets/huawei-page.png" width="444" height="444" alt="用华为手机扫码打开本页"><figcaption>用华为手机扫码打开本页</figcaption></figure>
+    </div>
+    <section>
+      <h2>页面空白，或搜不到应用？</h2>
+      <p>在微信里请先选「在浏览器打开」。也可以打开华为应用市场，搜索「邻证」或「NoiseLog」。能否下载取决于设备、系统和应用市场服务地区。<a href="https://consumer.huawei.com/cn/support/content/zh-cn00445315/" rel="noreferrer">华为官方排查说明</a></p>
+      <p>如仍无法安装，请将手机型号、系统版本和报错文字发到 <a href="mailto:noiselog@tingweistudio.com">noiselog@tingweistudio.com</a>，无需发送录音、地址或账号密码。</p>
+    </section>
+    <aside>
+      <p><strong>首次使用，手机支持安装安卓 APK？</strong></p>
+      <p>可以单独选择安卓官网版。它和华为市场版的授权与日志分开。HarmonyOS 5 及以上设备请先以应用市场的兼容性提示为准。</p>
+      <a href="android.html">了解安卓官网版 ↗</a>
+    </aside>
+  </main>
+  <footer class="shell"><a href="privacy.html">隐私政策</a>　<a href="index.html">返回官网</a><br><a href="https://beian.miit.gov.cn/" rel="noreferrer">京ICP备2026083697号</a></footer>
+</body>
+</html>
