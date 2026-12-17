@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>PayPal checkout preview · NoiseLog</title>
+  <link rel="icon" href="../assets/noiselog-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=policy2">
+  <link rel="stylesheet" href="paypal.css">
+  <script defer src="paypal.js"></script>
+</head>
+<body>
+  <header class="nav shell">
+    <a class="brand" href="/en/"><img width="42" height="42" src="../assets/noiselog-icon.png" alt=""><span>邻证 <b>NoiseLog</b><small>On-device noise log</small></span></a>
+    <a class="back" href="/en/#pricing">← Back to pricing</a>
+  </header>
+  <main class="shell">
+    <p class="kicker">Direct Android edition</p>
+    <h1>PayPal checkout <span>Preview</span></h1>
+    <p class="intro">Explore the plans while PayPal reviews our payment setup. No orders or payments can be made here.</p>
+    <div class="selection">
+      <fieldset>
+        <legend>Choose your license</legend>
+        <label><input type="radio" name="plan" value="monthly" checked><span><strong>Monthly</strong><small>30 days</small></span><b>¥18</b></label>
+        <label><input type="radio" name="plan" value="halfyear"><span><strong>Six months</strong><small>180 days</small></span><b>¥78</b></label>
+        <label><input type="radio" name="plan" value="yearly"><span><strong>Annual</strong><small>365 days</small></span><b>¥128</b></label>
+        <label><input type="radio" name="plan" value="lifetime"><span><strong>Lifetime</strong><small>No expiry</small></span><b>¥158</b></label>
+      </fieldset>
+      <section class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <p>NoiseLog for Android · Digital license</p>
+        <div id="chosen" aria-live="polite" aria-atomic="true"><strong>Monthly</strong><b>¥18 CNY</b></div>
+        <p>All list prices are in Chinese yuan. No automatic renewal.</p>
+        <button disabled type="button" aria-describedby="hold">Continue with PayPal</button>
+        <small id="hold">Preview only. Payment requires approval and activation.</small>
+        <noscript>Enable JavaScript to update the summary.</noscript>
+      </section>
+    </div>
+    <section class="checkout-steps">
+      <h2>How it will work after approval</h2>
+      <ol>
+        <li><strong>Choose your plan</strong>Review the final amount and currency before paying.</li>
+        <li><strong>Pay with PayPal</strong>Sign in on PayPal and approve the payment there.</li>
+        <li><strong>Activate NoiseLog</strong>Once payment is verified, copy your code into the direct Android app.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell"><a href="/en/membership">Membership terms</a><a href="/en/privacy-policy#web">Privacy</a><a href="/en/support">Support</a><span>北京市汀苇信息科技中心</span><a href="https://beian.miit.gov.cn/" rel="noreferrer">京ICP备2026083697号</a></footer>
+</body>
+</html>

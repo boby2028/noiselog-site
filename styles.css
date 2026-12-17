@@ -4,3 +4,51 @@
 
 .pricing{border-top:1px solid var(--line);padding-top:55px;padding-bottom:40px}.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.price-card{padding:22px;border:1.5px solid var(--ink);border-radius:18px;background:var(--white)}.price-card.featured{box-shadow:4px 4px 0 var(--lime)}.price-card h3{margin:0 0 8px;font-size:18px}.price-amount{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:0 0 10px}.price-amount span{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}.price-card p{font-size:13px;color:var(--muted);margin:0}.pricing-note{margin-top:18px}.pricing-actions{display:flex;align-items:center;gap:22px;margin-top:22px;flex-wrap:wrap}.faq{border-top:1px solid var(--line);padding-top:50px;padding-bottom:40px}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-size:16px;font-weight:650}.faq details p{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:760px}@media(max-width:780px){.price-grid{grid-template-columns:1fr 1fr}.pricing-actions{gap:14px}}
 
+
+/* Shared policy navigation */
+.footer-top>div,.legal-row,.platform-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.legal-row{justify-content:center;font-size:14px}
+.legal-row a:hover,.footer-top a:hover,.beta-caption a,.platform-links a:hover,footer .fine a:hover{text-decoration:underline;text-underline-offset:3px}
+footer .fine:last-child{text-align:center}
+.platform-links{justify-content:flex-end}
+@media(max-width:600px){.platform-links{font-size:13px;gap:5px 12px}.footer-top>div{gap:10px 15px}.beta-page .nav{gap:8px}.beta-page .brand{font-size:17px}.beta-page .brand small{letter-spacing:0}}
+
+
+/* Keep the language switch available even when mobile navigation collapses. */
+.language,[data-language]{white-space:nowrap;flex-shrink:0;word-break:keep-all}
+.nav .language{font-size:14px;font-weight:650;line-height:40px;text-decoration:underline;text-underline-offset:4px}
+.nav .button.small{white-space:nowrap}
+html:lang(en) .brand small{letter-spacing:.08em}
+html:lang(en) .price-amount span{white-space:nowrap}
+html:lang(en) .price-card{min-width:0}
+html:lang(en) .pricing-actions .button,html:lang(en) .direct-sale .button{text-align:center}
+html:lang(en) .nav nav a{white-space:nowrap}
+@media(max-width:1090px){.nav nav{display:none}.nav .button.small{margin-left:auto}}
+@media(max-width:600px){
+  .nav{gap:12px}
+  .nav .button.small{min-height:40px;padding:8px 13px;font-size:13px;gap:6px}
+  .nav .brand{gap:7px}
+  .nav .language{font-size:13px}
+  html:lang(en) .price-card{padding:16px 14px}
+  html:lang(en) .hero h1{font-size:clamp(40px,11.6vw,55px)}
+  html:lang(en) .nav .platform-links{justify-content:flex-end}
+}
+@media(max-width:390px){
+  .nav .brand{font-size:16px}
+  .nav .brand img{height:31px;width:31px}
+  .nav .brand small{display:none}
+  .nav{gap:7px}
+  .nav .button.small{padding-inline:10px}
+  .nav .button.small span{display:none}
+  .nav.shell{padding-inline:14px}
+  html:lang(en) .price-card h3{font-size:16px}
+  html:lang(en) .price-card .price-amount{font-size:24px}
+  .platform-links{justify-content:flex-end}
+}
+html:lang(en) .price-card p.price-amount{font-size:clamp(23px,2vw,29px);line-height:1.3;margin:8px 0 11px;color:var(--ink)}
+html:lang(en) .price-card p.price-amount span{font-size:13px;font-weight:500;margin-left:5px}
+html:lang(en) #pricing .legal-row{justify-content:flex-start}
+@media(max-width:420px){
+  html:lang(en) .price-card p.price-amount span{font-size:12px}
+  .nav .language{padding-left:6px}
+}

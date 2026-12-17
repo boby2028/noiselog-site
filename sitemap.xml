@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://noiselog.tingweistudio.com/</loc></url>
-<url><loc>https://noiselog.tingweistudio.com/support.html</loc></url>
-<url><loc>https://noiselog.tingweistudio.com/privacy.html</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/android</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/huawei.html</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/privacy-policy</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/privacy-policy</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/terms</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/terms</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/membership</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/membership</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/support</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/support</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/android</loc></url>
+<url><loc>https://noiselog.tingweistudio.com/en/huawei</loc></url>
 </urlset>
