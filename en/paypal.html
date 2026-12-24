@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <title>PayPal checkout preview · NoiseLog</title>
+  <title>PayPal checkout · NoiseLog</title>
   <link rel="icon" href="../assets/noiselog-icon.png">
   <link rel="stylesheet" href="../styles.css?v=policy2">
-  <link rel="stylesheet" href="paypal.css">
-  <script defer src="paypal.js"></script>
+  <link rel="stylesheet" href="paypal.css?v=usd1">
+  <script defer src="paypal.js?v=usd1"></script>
 </head>
 <body>
   <header class="nav shell">
@@ -19,28 +19,28 @@
   </header>
   <main class="shell">
     <p class="kicker">Direct Android edition</p>
-    <h1>PayPal checkout <span>Preview</span></h1>
-    <p class="intro">Explore the plans while PayPal reviews our payment setup. No orders or payments can be made here.</p>
+    <h1>PayPal checkout <span>USD</span></h1>
+    <p class="intro">Choose your license. Review the total on the secure checkout page before paying.</p>
     <div class="selection">
       <fieldset>
         <legend>Choose your license</legend>
-        <label><input type="radio" name="plan" value="monthly" checked><span><strong>Monthly</strong><small>30 days</small></span><b>¥18</b></label>
-        <label><input type="radio" name="plan" value="halfyear"><span><strong>Six months</strong><small>180 days</small></span><b>¥78</b></label>
-        <label><input type="radio" name="plan" value="yearly"><span><strong>Annual</strong><small>365 days</small></span><b>¥128</b></label>
-        <label><input type="radio" name="plan" value="lifetime"><span><strong>Lifetime</strong><small>No expiry</small></span><b>¥158</b></label>
+        <label><input type="radio" name="plan" value="monthly"><span><strong>Monthly</strong><small>30 days</small></span><b>$3.99</b></label>
+        <label><input type="radio" name="plan" value="halfyear"><span><strong>Six months</strong><small>180 days</small></span><b>$13.99</b></label>
+        <label><input type="radio" name="plan" value="yearly"><span><strong>Annual</strong><small>365 days</small></span><b>$21.99</b></label>
+        <label><input type="radio" name="plan" value="lifetime" checked><span><strong>Lifetime</strong><small>No expiry</small></span><b>$26.99</b></label>
       </fieldset>
       <section class="summary" aria-labelledby="summary-title">
         <h2 id="summary-title">Order summary</h2>
         <p>NoiseLog for Android · Digital license</p>
-        <div id="chosen" aria-live="polite" aria-atomic="true"><strong>Monthly</strong><b>¥18 CNY</b></div>
-        <p>All list prices are in Chinese yuan. No automatic renewal.</p>
+        <div id="chosen" aria-live="polite" aria-atomic="true"><strong>Lifetime</strong><b>$26.99 USD</b></div>
+        <p>All prices are in US dollars. No automatic renewal.</p>
         <button disabled type="button" aria-describedby="hold">Continue with PayPal</button>
-        <small id="hold">Preview only. Payment requires approval and activation.</small>
+        <small id="hold">You will see the total again before placing your order.</small>
         <noscript>Enable JavaScript to update the summary.</noscript>
       </section>
     </div>
     <section class="checkout-steps">
-      <h2>How it will work after approval</h2>
+      <h2>How it works</h2>
       <ol>
         <li><strong>Choose your plan</strong>Review the final amount and currency before paying.</li>
         <li><strong>Pay with PayPal</strong>Sign in on PayPal and approve the payment there.</li>

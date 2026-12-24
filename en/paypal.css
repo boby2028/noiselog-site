@@ -31,3 +31,4 @@ footer{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted
 footer.shell{padding-block:24px}
 footer span{margin-left:auto}
 @media(max-width:740px){.selection,ol{grid-template-columns:1fr}.nav{gap:6px}.back{font-size:12px}.kicker{margin-top:23px}h1{gap:9px;font-size:clamp(26px,7.5vw,36px)}h1 span{font-size:12px;padding:5px 9px}.intro{font-size:14px;margin-bottom:22px}label{padding:10px 15px}.summary{padding:20px}.summary p{margin-block:9px;font-size:14px}#chosen{padding-block:8px}#chosen b{font-size:21px}button{margin-top:15px}ol{gap:16px}footer span{margin-left:0}h2,legend{font-size:20px}}
+button:enabled{cursor:pointer}button:enabled:hover{background:#f8dc88}
