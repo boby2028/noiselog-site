@@ -185,3 +185,8 @@ html.viewing {overflow:hidden}
   .try-first {padding-inline:15px;padding-top:2px;gap:12px}
   body:not(.beta-page) .nav:has(nav) {gap:4px;padding:15px}
 }
+
+.direct-intro .release-49 {margin-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+.direct-intro .release-49 summary {padding:12px 0;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+.direct-intro .release-49 ul {padding:0 0 0 1.25em;margin:0}
+.direct-intro .release-49 li {margin-bottom:8px}

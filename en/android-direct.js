@@ -72,17 +72,17 @@
             <div><time>04:52:08</time><span>16s</span><b>54.9 dB</b></div>
           </div>
           <p class="hint">See how three sound events appear in a report.</p>
-          <a href="../assets/report/NoiseLog-Sample.pdf" class="try" data-sample>Sample PDF (Chinese) <span aria-hidden="true">↗</span></a>
+          <a href="/en/assets/report/NoiseLog-Sample.pdf" class="try" data-sample>Sample report <span aria-hidden="true">↗</span></a>
         </div>`;
   document.body.insertAdjacentHTML('beforeend', `
     <dialog id="pdf-preview" aria-labelledby="pdf-title">
       <div class="viewer-line"><strong id="pdf-title">Sample report</strong><button type="button" id="zoom" aria-pressed="false">Zoom in</button><button type="button" id="dismiss">Close</button></div>
       <div class="sheets" tabindex="0" aria-label="Sample report, three pages">
-        <img data-src="../assets/report/page-1.jpg" width="1216" height="1720" alt="Page 1. Three events, 51 seconds, peak 62.4 dB">
-        <img data-src="../assets/report/page-2.jpg" width="1216" height="1720" alt="Page 2. Sound levels, timing and key events">
-        <img data-src="../assets/report/page-3.jpg" width="1216" height="1720" alt="Page 3. Details of the three events">
+        <img data-src="/en/assets/report/page-1.jpg" width="1216" height="1720" alt="Page 1. Three events, 51 seconds, peak 62.4 dB">
+        <img data-src="/en/assets/report/page-2.jpg" width="1216" height="1720" alt="Page 2. Sound levels, timing and key events">
+        <img data-src="/en/assets/report/page-3.jpg" width="1216" height="1720" alt="Page 3. Details of the three events">
       </div>
-      <div class="viewer-line"><span>Sample data · 3 pages</span><a href="../assets/report/NoiseLog-Sample.pdf" download="NoiseLog-Sample.pdf">Download PDF</a></div>
+      <div class="viewer-line"><span>Sample data · 3 pages</span><a href="/en/assets/report/NoiseLog-Sample.pdf" download="NoiseLog-Sample.pdf">Download PDF</a></div>
     </dialog>`);
   const buttons = [...demo.querySelectorAll('[data-scene]')];
   const scenes = buttons.map(button => button.dataset.scene);
