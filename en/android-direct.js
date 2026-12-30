@@ -17,11 +17,11 @@
         </div>
         <div class="demo-scene" id="clip">
           <div class="clip-screen">
-            <video id="door-film" src="../assets/video/door.mp4" poster="../assets/video/door-000.jpg" preload="none" playsinline muted aria-label="Simulated door closing with time and levels. Muted by default."></video>
-            <img id="still" src="../assets/video/door-072.jpg" alt="At 22:30:08 the sound reaches 68.4 dB(A), 23 dB above the reference." hidden>
+            <video id="door-film" src="/en/assets/video/door.mp4" poster="/en/assets/video/door-000.jpg" preload="none" playsinline muted aria-label="Simulated door closing with time and levels. Muted by default."></video>
+            <img id="still" src="/en/assets/video/door-072.jpg" alt="At 22:30:08 the sound reaches 68.4 dB(A), 23 dB above the reference." hidden>
             <span id="scene-badge">Listening · 45 dB</span>
           </div>
-          <p class="hint" id="clip-hint" role="status">Close the door to see the watermark change and the event appear.</p>
+          <p class="hint" id="clip-hint" role="status">Try the demo to see the video watermark change and the event appear in the log.</p>
           <div class="clip-actions">
             <button type="button" class="try" id="record-demo">Simulate a door slam ↗</button>
             <button type="button" id="see-log" class="try" hidden>View video log →</button>
@@ -33,9 +33,9 @@
             <div class="demo-line"><strong>22:30:08 · Video</strong><b>Peak 68.4 dB</b></div>
             <div class="log-summary">11 seconds · 3 before + 8 after</div>
             <div class="clip-screen">
-              <video id="playback" src="../assets/video/door.mp4" poster="../assets/video/door-072.jpg" preload="none" playsinline muted aria-label="Door closes at 3 seconds. Peak 68.4 dB." hidden></video>
+              <video id="playback" src="/en/assets/video/door.mp4" poster="/en/assets/video/door-072.jpg" preload="none" playsinline muted aria-label="Door closes at 3 seconds. Peak 68.4 dB." hidden></video>
               <button type="button" id="play-clip">
-                <img src="../assets/video/door-072.jpg" alt="">
+                <img src="/en/assets/video/door-072.jpg" alt="">
                 <span>▶ Play video</span>
               </button>
             </div>
@@ -43,7 +43,7 @@
               <button type="button" id="sound-toggle" hidden>Unmute</button>
               <button type="button" id="retry-clip">Replay demo</button>
             </div>
-            <a id="play-fallback" href="../assets/video/door.mp4" hidden>Playback failed. Open the clip ↗</a>
+            <a id="play-fallback" href="/en/assets/video/door.mp4" hidden>Playback failed. Open the clip ↗</a>
           </div>
           <div id="voice-log" hidden><div class="demo-line"><strong>02:17:36 · Audio</strong><b>Peak 62.4 dB</b></div><div class="log-summary">23 seconds · Sample event</div></div>
           <p class="hint">Keep the video screen open and awake. Replay clips in the log after monitoring.</p>
@@ -53,10 +53,10 @@
           <div class="wave-box">
             <div class="demo-line"><span>Simulated waveform</span><span id="stamp">02:17:33</span></div>
             <svg viewBox="0 0 360 75" id="wave" aria-hidden="true"></svg>
-            <div class="demo-line"><span>3s pre-roll</span><span>Trigger: 45 dB</span></div>
+            <div class="demo-line"><span>Includes 3s before</span><span>Trigger: 45 dB</span></div>
           </div>
-          <p class="hint" id="capture-hint" role="status">Try a door slam and check the log.</p>
-          <button type="button" class="try" id="simulate">Simulate a door slam <span aria-hidden="true">↗</span></button>
+          <p class="hint" id="capture-hint" role="status">Simulate a burst of noise, then check the log.</p>
+          <button type="button" class="try" id="simulate">Simulate noise <span aria-hidden="true">↗</span></button>
         </div>
         <div class="demo-scene" id="schedule" hidden>
           <div class="demo-line"><strong>Overnight</strong><div class="mode-picker"><button type="button" id="sound" aria-pressed="true">Audio</button><button type="button" id="timer-video" aria-pressed="false">Video</button></div></div>
@@ -85,7 +85,10 @@
       <div class="viewer-line"><span>Sample data · 3 pages</span><a href="/en/assets/report/NoiseLog-Sample.pdf" download="NoiseLog-Sample.pdf">Download PDF</a></div>
     </dialog>`);
   const buttons = [...demo.querySelectorAll('[data-scene]')];
-  const scenes = buttons.map(button => button.dataset.scene);
+  const onSelect = typeof window.mountNoiseLogDemo === 'function'
+    ? window.mountNoiseLogDemo(demo, select) : () => {};
+  const panels = [...demo.querySelectorAll('.demo-scene')];
+  const scenes = panels.map(panel => panel.id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending = 0;
 
@@ -103,12 +106,13 @@
     chart.replaceChildren(bars);
   }
   function capture(fired) {
+    if (byId('audio-log')) byId('audio-log').hidden = !fired;
     byId('capture').classList.toggle('hit', fired);
     byId('db').textContent = fired ? '62.4' : '34.2';
     byId('stamp').textContent = fired ? '02:17:36' : '02:17:33';
-    byId('event-state').textContent = fired ? 'Triggered' : 'Listening';
-    byId('capture-hint').textContent = fired ? '02:17:36 · Peak 62.4 dB · Duration 23s' : 'Try a door slam and check the log.';
-    byId('simulate').textContent = fired ? 'Try again ↻' : 'Simulate a door slam ↗';
+    byId('event-state').textContent = fired ? 'Logged' : 'Listening';
+    byId('capture-hint').textContent = fired ? '02:17:36 · Peak 62.4 dB · Duration 23s' : 'Simulate a burst of noise, then check the log.';
+    byId('simulate').textContent = fired ? 'Try again ↻' : 'Simulate noise ↗';
     if (fired) {
       byId('voice-log').hidden = false;
       demo.querySelector('[data-scene="log"]').classList.add('new-event');
@@ -189,7 +193,7 @@
     phase = 'waiting';
     still.hidden = logButton.hidden = true;
     badge.classList.remove('over');
-    badge.textContent = 'Buffering · 45 dB';
+    badge.textContent = 'Listening · 45 dB';
     triggerButton.classList.remove('again');
     triggerButton.disabled = true;
     triggerButton.textContent = 'Waiting for sound…';
@@ -231,6 +235,7 @@
   window.addEventListener('pagehide', leaveClip);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      if (byId('simulate').disabled) { cancelSequence(); capture(false); }
       replay.pause();
       if (phase === 'recording') finishClip(false);
       else if (phase === 'waiting') leaveClip();
@@ -262,11 +267,9 @@
     leaveClip();
     if (scene === 'log') demo.querySelector('[data-scene="log"]').classList.remove('new-event');
     cancelSequence();
-    buttons.forEach(button => {
-      const active = button.dataset.scene === scene;
-      byId(button.dataset.scene).hidden = !active;
-      button.setAttribute('aria-pressed', String(active));
-    });
+    panels.forEach(panel => { panel.hidden = panel.id !== scene; });
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(scene === button.dataset.scene)));
+    onSelect(scene);
     if (scene === 'capture') capture(false);
   }
   buttons.forEach(button => button.onclick = () => select(button.dataset.scene));
@@ -280,6 +283,7 @@
   times(false);
   wave(false);
   demo.hidden = false;
+  select('clip');
   deepLink();
   window.addEventListener('hashchange', deepLink);
 
@@ -293,6 +297,9 @@
   }
   if (typeof modal.showModal === 'function') {
     document.querySelectorAll('[data-sample]').forEach(link => link.onclick = event => {
+      leaveClip();
+      if (byId('simulate').disabled) { cancelSequence(); capture(false); }
+      demo.dispatchEvent(new Event('nl:silence'));
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       modal.querySelectorAll('img[data-src]').forEach(img => {

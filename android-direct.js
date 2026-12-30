@@ -53,10 +53,10 @@
           <div class="wave-box">
             <div class="demo-line"><span>模拟波形</span><span id="stamp">02:17:33</span></div>
             <svg viewBox="0 0 360 75" id="wave" aria-hidden="true"></svg>
-            <div class="demo-line"><span>预录 3 秒</span><span>触发值 45 dB</span></div>
+            <div class="demo-line"><span>保留前 3 秒</span><span>触发值 45 dB</span></div>
           </div>
-          <p class="hint" id="capture-hint" role="status">模拟一次关门声，看看日志会记下什么。</p>
-          <button type="button" class="try" id="simulate">模拟关门声 <span aria-hidden="true">↗</span></button>
+          <p class="hint" id="capture-hint" role="status">试试一阵响声，看看日志会记下什么。</p>
+          <button type="button" class="try" id="simulate">模拟一阵响声 <span aria-hidden="true">↗</span></button>
         </div>
         <div class="demo-scene" id="schedule" hidden>
           <div class="demo-line"><strong>跨夜监听</strong><div class="mode-picker"><button type="button" id="sound" aria-pressed="true">音频</button><button type="button" id="timer-video" aria-pressed="false">视频</button></div></div>
@@ -85,7 +85,10 @@
       <div class="viewer-line"><span>模拟数据 · 共 3 页</span><a href="assets/report/NoiseLog-Sample.pdf" download="邻证-分析报告样例.pdf">下载 PDF</a></div>
     </dialog>`);
   const buttons = [...demo.querySelectorAll('[data-scene]')];
-  const scenes = buttons.map(button => button.dataset.scene);
+  const onSelect = typeof window.mountNoiseLogDemo === 'function'
+    ? window.mountNoiseLogDemo(demo, select) : () => {};
+  const panels = [...demo.querySelectorAll('.demo-scene')];
+  const scenes = panels.map(panel => panel.id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending = 0;
 
@@ -103,12 +106,13 @@
     chart.replaceChildren(bars);
   }
   function capture(fired) {
+    if (byId('audio-log')) byId('audio-log').hidden = !fired;
     byId('capture').classList.toggle('hit', fired);
     byId('db').textContent = fired ? '62.4' : '34.2';
     byId('stamp').textContent = fired ? '02:17:36' : '02:17:33';
-    byId('event-state').textContent = fired ? '已触发' : '等待触发';
-    byId('capture-hint').textContent = fired ? '02:17:36 触发，峰值 62.4 dB，事件持续 23 秒。' : '模拟一次关门声，看看日志会记下什么。';
-    byId('simulate').textContent = fired ? '再试一次 ↻' : '模拟关门声 ↗';
+    byId('event-state').textContent = fired ? '已记入日志' : '等待触发';
+    byId('capture-hint').textContent = fired ? '02:17:36 触发，峰值 62.4 dB，事件持续 23 秒。' : '试试一阵响声，看看日志会记下什么。';
+    byId('simulate').textContent = fired ? '再试一次 ↻' : '模拟一阵响声 ↗';
     if (fired) {
       byId('voice-log').hidden = false;
       demo.querySelector('[data-scene="log"]').classList.add('new-event');
@@ -189,7 +193,7 @@
     phase = 'waiting';
     still.hidden = logButton.hidden = true;
     badge.classList.remove('over');
-    badge.textContent = '预录中 · 触发值 45 dB';
+    badge.textContent = '监听中 · 触发值 45 dB';
     triggerButton.classList.remove('again');
     triggerButton.disabled = true;
     triggerButton.textContent = '等待关门声…';
@@ -231,6 +235,7 @@
   window.addEventListener('pagehide', leaveClip);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
+      if (byId('simulate').disabled) { cancelSequence(); capture(false); }
       replay.pause();
       if (phase === 'recording') finishClip(false);
       else if (phase === 'waiting') leaveClip();
@@ -262,11 +267,9 @@
     leaveClip();
     if (scene === 'log') demo.querySelector('[data-scene="log"]').classList.remove('new-event');
     cancelSequence();
-    buttons.forEach(button => {
-      const active = button.dataset.scene === scene;
-      byId(button.dataset.scene).hidden = !active;
-      button.setAttribute('aria-pressed', String(active));
-    });
+    panels.forEach(panel => { panel.hidden = panel.id !== scene; });
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(scene === button.dataset.scene)));
+    onSelect(scene);
     if (scene === 'capture') capture(false);
   }
   buttons.forEach(button => button.onclick = () => select(button.dataset.scene));
@@ -280,6 +283,7 @@
   times(false);
   wave(false);
   demo.hidden = false;
+  select('clip');
   deepLink();
   window.addEventListener('hashchange', deepLink);
 
@@ -293,6 +297,9 @@
   }
   if (typeof modal.showModal === 'function') {
     document.querySelectorAll('[data-sample]').forEach(link => link.onclick = event => {
+      leaveClip();
+      if (byId('simulate').disabled) { cancelSequence(); capture(false); }
+      demo.dispatchEvent(new Event('nl:silence'));
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       modal.querySelectorAll('img[data-src]').forEach(img => {

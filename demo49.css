@@ -1,0 +1,111 @@
+/* Website edition. Keep these controls separate from checkout and trial forms. */
+#demo:has(.nl-nav) {
+  --ink:#1c1c19;--gold:#f2d160;--paper:white;--muted:#595a54;--lime:#c4db51;
+  container-type:inline-size;background:#f6f6f0;color:var(--ink);padding:18px 20px 13px;
+  border:2px solid var(--ink);border-radius:32px;font-size:15px;line-height:1.45;
+}
+#demo [hidden],#nl-print-sheet {display:none!important}
+#demo .demo-head:has(.nl-name),.nl-name,.nl-file,.nl-row,.nl-event-title,.nl-nav,.nl-source,.nl-actions {
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+}
+#demo .demo-head:has(.nl-name) {
+  flex-wrap:nowrap;gap:8px;background:white;border:1.5px solid;border-radius:21px;
+  padding:10px 12px;margin-bottom:12px;
+}
+.nl-name img {border-radius:9px}
+#demo .nl-name h2 {font:750 18px/1.2 system-ui,sans-serif;margin:0}
+#demo .nl-name span {display:block;font-size:11px;margin-top:3px}
+#demo .demo-head button,#demo .nl-nav button,#demo .nl-actions button,
+#demo .nl-source button,#demo .nl-row button,#demo .nl-listen,#demo #audio-log,#demo #import-again {
+  border-radius:999px;background:white;border:1.5px solid var(--ink);
+  min-height:41px;padding:7px 14px;font-size:14px;font-weight:650;
+}
+#demo .demo-head button {flex:none;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--lime)}
+#demo .demo-tabs,.nl-source {border:1.5px solid var(--ink);background:white;border-radius:27px;padding:4px;gap:3px}
+#demo .demo-tabs button,#demo .nl-source button {min-width:0;flex:1;border:none;min-height:38px;font-size:15px;padding:6px 3px}
+#demo .demo-tabs button[aria-pressed=true],#demo .nl-source button[aria-pressed=true],#demo .nl-actions button:first-child,
+#demo .nl-nav button[aria-pressed=true],#demo .demo-head button[aria-pressed=true] {background:var(--gold);color:var(--ink)}
+#demo .nl-mic,.nl-dim,.nl-file small,#demo .nl-row span,#demo #listen-error {color:var(--muted);font-size:13px;line-height:1.55}
+#demo .nl-mic {margin:8px 3px}
+#demo .demo-scene {min-width:0}
+#demo .demo-scene .try {background:var(--gold);padding:10px 14px;color:var(--ink);border-color:var(--ink);font-size:16px;text-align:center;text-decoration:none}
+#demo .demo-scene .try:not(:disabled):active,#demo .nl-nav button:active {transform:translateY(1px)}
+#demo #wave {fill:white}
+#demo .hit #wave {fill:#ff7866}
+#demo .hit .state,#demo #listen-error {color:#a72b20}
+#demo #audio-log,#demo #import-again {margin:10px 0 0}
+#demo .nl-row {margin:3px 0 12px;min-height:42px}
+#demo .nl-row>strong {font-size:19px}
+#demo .nl-row button {padding:6px 13px}
+#demo .nl-block,#demo #voice-log,#demo .log-card,#demo .nl-list {
+  background:white;border:1.5px solid var(--ink);border-radius:21px;padding:15px 16px;
+  box-shadow:2px 3px 0 #e1e1da;margin-bottom:12px;
+}
+#demo .log-card {padding-bottom:4px}
+#demo .nl-actions {margin-bottom:12px}
+#demo .nl-actions button {flex:1}
+#demo .nl-entry {display:grid;align-items:center;grid-template-columns:24px 1.2fr 1fr 1fr;gap:8px;cursor:pointer;font-size:15px;padding:13px 0}
+#demo .nl-entry + .nl-entry {border-top:1px solid var(--line)}
+#demo .nl-list {margin:12px 0 0;padding-block:4px}
+#demo .nl-entry input {accent-color:#2c6243;width:20px;height:20px;margin:0;cursor:pointer}
+.nl-entry strong {white-space:nowrap;text-align:right}
+.nl-count {font-size:15px;font-weight:600}
+#demo .nl-block p {font-size:14px;line-height:1.6;margin:10px 0}
+#demo p.nl-dim {font-size:13px;margin:8px 0 14px}
+#demo .nl-file {justify-content:flex-start;padding-bottom:13px;border-bottom:1px solid var(--line)}
+#demo .nl-file strong {font-size:17px}
+#demo .nl-file small {display:block}
+#demo .nl-event-title strong {font-size:23px;letter-spacing:-.025em}
+.nl-event-title span {color:#a32e23;font-weight:700;font-size:15px}
+#demo .nl-listen {background:var(--lime);width:100%;margin:2px 0 10px}
+#demo .nl-listen[aria-pressed=true] {background:#ffe6d5}
+#demo details {border-top:1px solid var(--line);margin:4px 0 0;padding:0}
+#demo summary {cursor:pointer;font-weight:600;padding-top:11px;min-height:37px}
+#demo .nl-bars {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;
+  align-items:end;font-size:12px;font-variant-numeric:tabular-nums;margin:10px 0 6px}
+.nl-bars i {display:block;background:#8bb4f7;border-radius:5px 5px 0 0;width:80%;max-width:34px;margin:0 auto 5px}
+.nl-bars div:nth-child(2) i {background:#e85d4e}
+#demo #import-result .nl-block,#demo #tools .nl-block {margin:12px 0}
+#demo #import-again {width:100%;border-color:transparent;background:transparent}
+#demo .nl-nav {border-top:1px solid #d7d8ce;padding-top:11px;margin-top:15px;gap:4px;justify-content:space-around}
+#demo .nl-nav button {background:transparent;position:relative;border:1.5px solid transparent;color:var(--muted);padding:6px 16px;font-size:15px}
+#demo .nl-nav button[aria-pressed=true] {border-color:var(--ink)}
+#demo .nl-nav .new-event::after {content:"";position:absolute;right:4px;top:3px;width:9px;height:9px;background:#df4737;border-radius:50%;border:1px solid white}
+#demo .play-actions {flex-wrap:wrap}
+#demo .demo-line {flex-wrap:wrap;gap:4px 8px}
+#demo .demo-times input {max-width:100%}
+@media (hover:hover) {
+  #demo button:not(:disabled):hover,#demo .nl-entry:hover,#demo summary:hover {filter:brightness(.95);text-decoration:underline;text-underline-offset:3px}
+}
+@media (max-width:520px) {
+  #demo:has(.nl-nav) {padding:12px 12px 9px;border-radius:25px}
+  #demo .demo-scene {min-height:0}
+}
+@container (max-width:370px) {
+  #demo .demo-head:has(.nl-name) {padding:9px;gap:4px}
+  #demo .nl-name {gap:6px}
+  #demo .nl-name img {width:28px;height:28px}
+  #demo .nl-name h2 {font-size:15px}
+  #demo .nl-name span {font-size:10px}
+  #demo .demo-head button,#demo .nl-nav button,#demo .nl-actions button,#demo .nl-source button {font-size:13px;padding:7px 9px}
+  #demo .demo-scene .try {font-size:14px;padding-inline:8px}
+  #demo .nl-block,#demo .nl-list,#demo .log-card,#demo #voice-log {padding-inline:11px}
+  #demo .nl-entry {font-size:13px;gap:5px;grid-template-columns:22px 1.2fr .7fr 1fr}
+  #demo .nl-count {font-size:13px}
+  #demo .demo-times input {font-size:16px;padding-inline:3px}
+}
+@container (max-width:302px) {
+  #demo .demo-head svg {display:none}
+  #demo .nl-row>strong {font-size:16px}
+  #demo .nl-row button,#demo .nl-nav button,#demo .nl-source button {font-size:12px;padding-inline:7px}
+  #demo .demo-head button {font-size:12px;padding-inline:8px}
+  #demo .nl-entry {font-size:12px}
+}
+@media print {
+  body.nl-print > :not(#nl-print-sheet) {display:none!important}
+  body.nl-print {display:block;background:white;color:black}
+  body.nl-print #nl-print-sheet {display:block!important;padding:6mm;font-size:12pt}
+  #nl-print-sheet h1 {font-size:22pt;margin:5mm 0}
+  #nl-print-sheet table {width:100%;border-collapse:collapse;margin:10mm 0}
+  #nl-print-sheet td,#nl-print-sheet th {text-align:left;padding:4mm 0;border-bottom:1px solid #ddd}
+}
