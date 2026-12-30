@@ -6,7 +6,7 @@
   const common = {
     "分贝触发": "开启触发监听并设置合适的分贝阈值，达到条件时邻证会自动记录事件，并可保存触发前后内容。建议先观察环境底噪，再调整阈值。手机读数适合参考，不替代专业声级计或法定检测。",
     "报告导出": "在日志中筛选需要的事件，按当前版本提供的导出选项保存报告或原片。导出能力（PDF、CSV、原片、SHA-256 校验信息等）因平台和版本而异，请保留原始文件。报告不保证一定被有关机构采纳。",
-    "录音导入": "外部录音导入是我们正在评估的需求，目前不承诺已支持。欢迎告诉我们录音设备、常用格式（WAV、MP3、M4A 等）和用途，我们会交给人工收录建议。",
+    "录音导入": "录音导入入口和格式因渠道和版本而异。请告诉我们应用版本和文件格式，客服会帮你核对。无需发送录音文件。",
     "功能建议": "谢谢你的建议！请描述希望解决的问题，我们会记录并由人工评估。"
   };
   const faq = {
@@ -52,6 +52,7 @@
   function match(question) {
     const q = String(question || "").trim().toLowerCase();
     if (!q) return {topic:"其他问题",human:true};
+    if (/(?:建议|希望|想要|想让|能不能|可不可以|能否|可否|请|麻烦|能否考虑).{0,14}(?:增加|新增|添加|加个|加入|改进|支持|优化)|(?:增加|新增|添加|加入).{0,24}功能/.test(q)) return {topic:"功能建议",human:true};
     if (needsHuman.test(q)) return {topic:keywords.find(([,list])=>list.some(k=>q.includes(k)))?.[0]||"其他问题",human:true};
     const hits = keywords.filter(([,list])=>list.some(k=>q.includes(k))).map(([topic])=>topic);
     if (hits.includes("功能建议")) return {topic:"功能建议",human:true};
